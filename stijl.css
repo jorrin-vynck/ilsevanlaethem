@@ -1,0 +1,134 @@
+@font-face{font-family:Lunchbox;src:url(fonts/lunchbox-bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Avant Garde";src:url(fonts/avant-garde-book.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Avant Garde";src:url(fonts/avant-garde-medium.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--blauw:#2a3566;--munt:#a5e5d9;--rand:clamp(20px,5vw,64px);--lucht:clamp(56px,8vw,112px);--kop:84px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--kop);-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.6 "Avant Garde","Century Gothic",sans-serif;color:var(--blauw);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit;text-decoration:none}
+img,iframe,svg{display:block;border:0;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3,.naam{font-family:Lunchbox,Impact,sans-serif;font-weight:400;line-height:1}
+h2{font-size:clamp(2.75rem,6vw,4.7rem);margin-bottom:clamp(20px,2.5vw,32px)}
+p+p{margin-top:1.1em}
+section{position:relative}
+.in{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:0 var(--rand)}
+.achter{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px)}
+
+/* Kop */
+header{position:sticky;top:0;z-index:10;background:var(--blauw);color:#fff}
+header .in{display:flex;align-items:center;gap:28px;height:var(--kop);max-width:1440px}
+.logo{margin-right:auto;font:1.625rem/1 Lunchbox,sans-serif;white-space:nowrap}
+.logo span{font:1rem "Avant Garde",sans-serif}
+nav{display:flex;font-weight:700;font-size:.9375rem;white-space:nowrap}
+nav a{padding:10px}
+nav a:hover,nav a.hier{color:var(--munt)}
+.knop-menu{display:none}
+
+/* Knoppen met nummer en adres */
+.knoppen{display:flex;flex-wrap:wrap;gap:14px}
+.knop{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:8px 26px;border-radius:27px;border:2px solid var(--blauw);font-weight:700;transition:background .15s,color .15s}
+.knop svg{flex:none;width:18px;height:18px;fill:currentColor}
+.knop.vol,.knop:hover{background:var(--blauw);color:#fff}
+.knop.vol:hover{background:#fff;color:var(--blauw)}
+
+/* Welkom */
+#welkom{background:var(--munt);overflow:hidden;padding:clamp(40px,5vw,72px) 0 var(--lucht)}
+#welkom .achter{object-position:50% 30%}
+h1{font-size:clamp(3.5rem,13.4vw,10.8rem);line-height:.9;text-align:right}
+.citaat{position:relative;max-width:37em;margin:clamp(28px,4vw,48px) 0 0 auto;width:fit-content;font-style:italic;line-height:1.7;text-align:right}
+.aanhaling{width:44px;height:36px;margin:0 0 10px auto;transform:rotate(180deg);fill:var(--blauw)}
+#welkom .knoppen{justify-content:flex-end;margin-top:28px}
+#over-ons{margin-top:clamp(48px,6vw,88px)}
+
+/* Doelgroep */
+#doelgroep{padding:var(--lucht) 0 0;z-index:1}
+#doelgroep .twee{grid-template-columns:1fr 1.15fr;align-items:end}
+#doelgroep .twee>div{padding-bottom:clamp(24px,5vw,72px)}
+ul{list-style:none;margin:1.1em 0}
+li{position:relative;padding:5px 0 5px 28px}
+li::before{content:"";position:absolute;left:0;top:.78em;width:12px;height:12px;border-radius:50%;background:var(--munt)}
+.materiaal{width:100%;height:auto;margin-bottom:-90px}
+
+/* Diagnostiek */
+#diagnostiek{padding:var(--lucht) 0 32vw;background:var(--munt);overflow:hidden}
+#diagnostiek .achter{top:auto;height:auto;aspect-ratio:1250/713;clip-path:inset(38% 0 0)}
+.blokken{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.blokken p{margin:0;padding:clamp(22px,2.6vw,34px);background:#fff;border-radius:14px}
+.blokken b,#over-ons b{font-weight:700}
+.blokken p:last-child{grid-column:1/-1}
+
+/* Begeleiding */
+#begeleiding{padding:clamp(16px,2vw,32px) 0 0}
+#begeleiding .twee{align-items:center}
+.kind{width:100%;height:auto}
+#begeleiding .uitgelicht{margin-top:28px;padding:24px 28px;background:var(--munt);border-radius:14px}
+
+/* Galerij */
+#galerij{padding:var(--lucht) 0}
+.rij{display:flex;gap:clamp(16px,2.5vw,32px);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 max(var(--rand),calc((100vw - 1240px)/2 + var(--rand)));scroll-padding:0 max(var(--rand),calc((100vw - 1240px)/2 + var(--rand)))}
+.rij::-webkit-scrollbar{display:none}
+.rij img{flex:none;width:min(437px,78vw);height:auto;aspect-ratio:437/328;border-radius:14px;object-fit:cover;scroll-snap-align:start}
+.pijl{position:absolute;z-index:1;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:#fff;box-shadow:0 2px 12px #2a356640;fill:var(--blauw)}
+.pijl svg{width:14px;height:24px;margin:auto}
+.pijl[hidden]{display:none}
+.vorige{left:clamp(8px,2vw,28px);transform:scaleX(-1)}
+.volgende{right:clamp(8px,2vw,28px)}
+
+/* Team */
+#team{background:var(--blauw);color:var(--munt);padding:clamp(96px,14.5vw,240px) 0 var(--lucht)}
+#team .achter{bottom:auto;height:auto;aspect-ratio:1250/246}
+#team .intro{max-width:620px}
+.mensen{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px;margin-top:clamp(40px,5vw,64px);text-align:center}
+.persoon img{width:200px;height:200px;margin:0 auto 22px;border-radius:50%;filter:grayscale(1) contrast(1.1) brightness(.9)}
+.persoon h3{display:flex;align-items:center;justify-content:center;margin-bottom:12px;white-space:nowrap;font-size:clamp(1.75rem,2.4vw,2.125rem)}
+.persoon p{margin:0;color:#fff;font-size:1rem;line-height:1.75}
+.persoon p a{overflow-wrap:anywhere}
+.persoon a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Contact */
+#contact{padding:var(--lucht) 0}
+.naam{font-size:clamp(1.5rem,3vw,1.9rem);margin-bottom:22px}
+.adressen{margin-top:clamp(40px,5vw,64px);gap:clamp(24px,3vw,40px)}
+.adressen iframe{width:100%;height:400px;margin-top:14px;border-radius:14px;background:#eef3f2}
+footer{background:var(--blauw);color:#fff;padding:26px 0;font-size:.875rem}
+
+@media(max-width:1100px){
+.knop-menu{display:block;position:relative;z-index:2;width:44px;height:44px;margin-right:-10px}
+.knop-menu i{position:absolute;left:9px;width:26px;height:2px;background:#fff;transition:transform .2s}
+.knop-menu i:nth-child(1){top:13px}
+.knop-menu i:nth-child(2){top:21px}
+.knop-menu i:nth-child(3){top:29px}
+nav{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--blauw);font-size:1.375rem;font-weight:400;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+nav a{padding:12px 30px}
+.open{overflow:hidden}
+.open nav{visibility:visible;opacity:1}
+.open .knop-menu i{top:21px}
+.open .knop-menu i:nth-child(1){transform:rotate(45deg)}
+.open .knop-menu i:nth-child(2){opacity:0}
+.open .knop-menu i:nth-child(3){transform:rotate(-45deg)}
+.mensen{grid-template-columns:1fr 1fr}
+}
+@media(max-width:767px){
+:root{--kop:68px}
+body{font-size:1.0625rem}
+.logo{font-size:1.25rem}
+.logo span{font-size:.8125rem}
+header .in{gap:10px}
+.twee,#doelgroep .twee,.blokken{grid-template-columns:1fr}
+.citaat{line-height:1.6}
+.citaat br{display:none}
+.citaat span{display:block}
+.citaat span+span{margin-top:.5em}
+#welkom .knop{width:100%;justify-content:center}
+.knop{padding:8px 18px}
+.materiaal{margin-bottom:-50px}
+.adressen iframe{height:300px}
+}
+@media(max-width:560px){
+.mensen{grid-template-columns:1fr}
+.persoon img{width:170px;height:170px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
